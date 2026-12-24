@@ -93,13 +93,12 @@ The premium equations are:
 
 3. Net Annual Premium
 
-4. 
 $$
 P_{\text{net}} =
 \frac{EPV(\text{Death Benefits})}{\ddot{a}}
 $$
 
-5. Gross Annual Premium
+4. Gross Annual Premium
 
 $$
 P_{\text{gross}} =
