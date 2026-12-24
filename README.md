@@ -30,19 +30,19 @@ of the pricing calculations using different computational approaches.
     renewal expenses and entry age.
 -   Independently validate Excel results using R and Python.
 
-## Product Design and Base Assumptions
+## Product Design and Assumptions
 
-  Assumption                                                                   Base value
-  -------------------------------------- ------------------------------------------------
-  Entry age                                                                            30
-  Policy term                                                                    20 years
-  Sum assured                                                                  ₹10,00,000
-  Annual effective interest rate                                                       6%
-  Mortality basis used in the workbook                           IALM 2012--14 male basis
-  Initial expense                                                        ₹3,000 at time 0
-  Renewal expense                          ₹500 at the beginning of policy years 2 onward
-  Commission                                                        10% of gross premiums
-  Mortality multiplier                                                               1.00
+| Parameter | Assumption |
+|---|---|
+| Entry age | 30 |
+| Policy term | 20 years |
+| Sum assured | ₹10,00,000 |
+| Annual effective interest rate | 6% |
+| Mortality basis used in the workbook | IALM 2012–14 male basis |
+| Initial expense | ₹3,000 at time 0 |
+| Renewal expense | ₹500 at the beginning of policy years 2 onward |
+| Commission | 10% of gross premiums |
+| Mortality multiplier | 1.00 |
 
 **Cash-flow timing**
 
@@ -66,11 +66,15 @@ Let (q_x) denote the probability of death during the year at age (x),
 and (p_x = 1-q_x) the corresponding one-year survival probability. The
 adjusted mortality rate under multiplier (m) is:
 
-\[ q_x\^\* = `\min`{=tex}(1, m q_x) \]
+$$
+q_x^* = \min(1, m q_x)
+$$
 
 The annual discount factor is:
 
-\[ v = `\frac{1}{1+i}`{=tex} \]
+$$
+v = \frac{1}{1+i}
+$$
 
 The model calculates:
 
@@ -87,17 +91,41 @@ The model calculates:
 
 The premium equations are:
 
-\[ P\_{`\text{net}`{=tex}} =
-`\frac{\operatorname{EPV}(\text{death benefits})}`{=tex}
-{`\ddot{a}`{=tex}} \]
+$$
+P_{\text{net}} =
+\frac{\operatorname{EPV}(\text{Death Benefits})}
+{\ddot{a}}
+$$
 
-\[ P\_{`\text{gross}`{=tex}} =
-`\frac{\operatorname{EPV}(\text{benefits})+
-\operatorname{EPV}(\text{expenses})}`{=tex} {`\ddot{a}`{=tex}(1-c)} \]
+4. Gross Annual Premium
 
-where (`\ddot{a}`{=tex}) is the premium annuity-due factor and (c) is
-the commission rate. Renewal expenses are valued from policy year 2
-onward; the initial expense is valued at time 0.
+$$
+P_{\text{gross}} =
+\frac{
+\operatorname{EPV}(\text{Benefits}) +
+\operatorname{EPV}(\text{Expenses})
+}{
+\ddot{a}(1-c)
+}
+$$
+
+Where:
+
+(q_x^*) = Adjusted mortality rate at age (x)
+
+(q_x) = Base mortality rate at age (x)
+
+(m) = Mortality multiplier
+
+(v) = Discount factor
+
+(i) = Annual effective interest rate
+
+(\ddot{a}) = Premium annuity-due factor
+
+(c) = Commission rate
+
+Renewal expenses are valued from policy year 2 onward, while the initial expense is valued at time 0.
 
 ## Tools and Implementation
 
