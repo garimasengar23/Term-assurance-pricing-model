@@ -9,8 +9,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-FILE = (Path(__file__).resolve().parent.parent
-        / "Excel_Model" / "Term_Assurance_Pricing_Model.xlsx")
+FILE = Path(__file__).resolve().parent / "Term_assurance_pricing_model.xlsx"
 
 
 def load_mortality(path):
