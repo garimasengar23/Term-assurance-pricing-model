@@ -91,12 +91,15 @@ The model calculates:
 
 The premium equations are:
 
+3. Net Annual Premium
+
+4. 
 $$
 P_{\text{net}} =
 \frac{EPV(\text{Death Benefits})}{\ddot{a}}
 $$
 
-4. Gross Annual Premium
+5. Gross Annual Premium
 
 $$
 P_{\text{gross}} =
@@ -113,6 +116,7 @@ Where:
 - $i$ = Annual effective interest rate
 - $\ddot{a}$ = Premium annuity-due factor
 - $c$ = Commission rate
+
 Renewal expenses are valued from policy year 2 onward, while the initial expense is valued at time 0.
 
 ## Tools and Implementation
@@ -240,6 +244,6 @@ three implementations.
 
 ------------------------------------------------------------------------
 
-**Author:** \[Garima Sengar\]\
+**Author:** \Garima Sengar\\
 **Project:** Term Assurance Pricing Model\
 **Tools:** Excel · R · Python
