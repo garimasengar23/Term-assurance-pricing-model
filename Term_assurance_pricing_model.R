@@ -3,7 +3,7 @@
 
 library(readxl)
 
-file <- "Term_Assurance_Pricing_Model.xlsx"
+file <- "Term_assurance_pricing_model.xlsx"
 
 # 1. Mortality table (columns A:B; title and header rows are dropped)
 raw <- read_excel(file, sheet = "Mortality Table",
