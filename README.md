@@ -106,20 +106,13 @@ $$
 
 Where:
 
-(q_x^*) = Adjusted mortality rate at age (x)
-
-(q_x) = Base mortality rate at age (x)
-
-(m) = Mortality multiplier
-
-(v) = Discount factor
-
-(i) = Annual effective interest rate
-
-(\ddot{a}) = Premium annuity-due factor
-
-(c) = Commission rate
-
+- $q_x^*$ = Adjusted mortality rate at age $x$
+- $q_x$ = Base mortality rate at age $x$
+- $m$ = Mortality multiplier
+- $v$ = Discount factor
+- $i$ = Annual effective interest rate
+- $\ddot{a}$ = Premium annuity-due factor
+- $c$ = Commission rate
 Renewal expenses are valued from policy year 2 onward, while the initial expense is valued at time 0.
 
 ## Tools and Implementation
