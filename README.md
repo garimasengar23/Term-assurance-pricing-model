@@ -124,21 +124,11 @@ Renewal expenses are valued from policy year 2 onward, while the initial expense
 
 ## Tools and Implementation
 
-  -----------------------------------------------------------------------
-  Tool                                Role
-  ----------------------------------- -----------------------------------
-  Microsoft Excel                     Assumptions, mortality table,
-                                      policy-year calculator, premium
-                                      summary, age analysis, sensitivity
-                                      analysis and workbook validation
-
-  R                                   Independent year-by-year actuarial
-                                      pricing calculations and comparison
-                                      with Excel
-
-  Python                              Independent pricing using backward
-                                      recursion and comparison with Excel
-  -----------------------------------------------------------------------
+| Tool | Role |
+|---|---|
+| Microsoft Excel | Assumptions, mortality table, policy-year calculator, premium summary, age analysis, sensitivity analysis and workbook validation. |
+| R | Independent year-by-year actuarial pricing calculations and comparison with Excel. |
+| Python | Independent actuarial pricing validation using backward recursion and comparison with Excel results. |
 
 ### Independent validation approaches
 
@@ -155,32 +145,32 @@ importing the premium outputs from Excel.
 
 ## Key Base-Case Results
 
-  Measure                                        Result
-  ---------------------------------------- ------------
-  EPV of death benefits                      ₹18,635.30
-  EPV of renewal expenses                     ₹5,517.64
-  Initial expense                             ₹3,000.00
-  Premium annuity-due factor                   12.03528
-  Net annual premium                          ₹1,548.39
-  Gross annual premium                        ₹2,506.79
-  Gross-over-net annual loading                 ₹958.40
-  Loading as a percentage of net premium         61.90%
+| Measure | Result |
+|---|---:|
+| EPV of death benefits | ₹18,635.30 |
+| EPV of renewal expenses | ₹5,517.64 |
+| Initial expense | ₹3,000.00 |
+| Premium annuity-due factor | 12.03528 |
+| Net annual premium | ₹1,548.39 |
+| Gross annual premium | ₹2,506.79 |
+| Gross-over-net annual loading | ₹958.40 |
+| Loading as a percentage of net premium | 61.90% |
 
 ## Sensitivity Analysis
 
 Selected gross annual premium results:
 
-  Scenario                      Gross annual premium
-  --------------------------- ----------------------
-  Base case                                ₹2,506.79
-  Interest rate 4%                         ₹2,592.24
-  Interest rate 8%                         ₹2,434.65
-  Mortality multiplier 0.80                ₹2,163.40
-  Mortality multiplier 1.20                ₹2,849.61
-  15-year term                             ₹2,262.39
-  25-year term                             ₹2,887.38
-  Renewal expense ₹250                     ₹2,252.09
-  Renewal expense ₹750                     ₹2,761.49
+| Scenario | Gross annual premium |
+|---|---:|
+| Base case | ₹2,506.79 |
+| Interest rate 4% | ₹2,592.24 |
+| Interest rate 8% | ₹2,434.65 |
+| Mortality multiplier 0.80 | ₹2,163.40 |
+| Mortality multiplier 1.20 | ₹2,849.61 |
+| 15-year term | ₹2,262.39 |
+| 25-year term | ₹2,887.38 |
+| Renewal expense ₹250 | ₹2,252.09 |
+| Renewal expense ₹750 | ₹2,761.49 |
 
 The model also compares net and gross premiums across selected entry
 ages from 20 to 60. Under the mortality rates used, the calculated
@@ -190,10 +180,10 @@ premiums increase with entry age.
 
 The reported independent validation runs completed with:
 
-  Implementation     Checks passed Status
-  ---------------- --------------- --------
-  R                        36 / 36 PASS
-  Python                   34 / 34 PASS
+| Implementation | Checks passed | Status |
+|---|---:|---|
+| R | 36 / 36 | PASS |
+| Python | 34 / 34 | PASS |
 
 The checks cover base premiums, selected policy terms, interest-rate
 scenarios, mortality scenarios, renewal-expense scenarios, entry-age
